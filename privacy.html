@@ -21,11 +21,12 @@
 <body>
 
 <h1>מדיניות פרטיות — LevelUp</h1>
-<p class="updated">עודכן לאחרונה: 7 בספטמבר 2026</p>
+<p class="updated">עודכן לאחרונה: 28 בנובמבר 2026</p>
 
 <p>
-  LevelUp היא אפליקציה למעקב אחר תזונה ואימונים. <strong>האפליקציה אינה אוספת, אינה משדרת
-  ואינה משתפת שום מידע אישי.</strong> כל מה שתזין נשמר במכשיר שלך בלבד.
+  LevelUp היא אפליקציה למעקב אחר תזונה ואימונים. <strong>כברירת מחדל האפליקציה אינה אוספת,
+  אינה משדרת ואינה משתפת שום מידע אישי</strong>, וכל מה שתזין נשמר במכשיר שלך בלבד.
+  היוצא מן הכלל היחיד הוא הפענוח החכם (Claude של Anthropic), שפועל רק אם אישרת אותו. האפליקציה שואלת על כך פעם אחת (פירוט בהמשך).
 </p>
 
 <h2>איזה מידע נשמר</h2>
@@ -34,10 +35,58 @@
   <li>מאכלים שרשמת, ארוחות ותפריטים מתוכננים</li>
   <li>אימונים: תרגילים, משקלים, חזרות ורמת מאמץ</li>
   <li>מדידות גוף: משקל והיקפים, וכמות מים</li>
+  <li>מה שסיפרת בהרשמה כדי לחשב את היעדים: מטרה, מין, תאריך לידה, גובה, משקל יעד ורמת פעילות</li>
 </ul>
 <p>
-  כל הנתונים האלה נשמרים מקומית במכשיר באמצעות SwiftData. אין חשבון משתמש, אין הרשמה,
-  ואין שרת שהאפליקציה מתחברת אליו.
+  אם הפעלת התראות, האפליקציה קובעת אותן במכשיר עצמו: תזכורת אחת כמה שעות אחרי הרישום האחרון, סיכום שבועי ביום ראשון בבוקר, והתראה בסוף מנוחה באימון. שום מידע לא נשלח לשם כך.
+</p>
+<p>
+  כל הנתונים האלה נשמרים מקומית במכשיר באמצעות SwiftData. אין חשבון משתמש ואין הרשמה.
+</p>
+
+<h2>פענוח חכם: Claude של Anthropic (אופציונלי)</h2>
+<p>
+  האפליקציה שואלת פעם אחת, בסוף ההרשמה או אחרי עדכון, אם להפעיל פענוח של היומן באמצעות
+  Claude של Anthropic. בלי אישור שלך שום דבר לא נשלח, ואפשר לשנות את הבחירה בכל זמן
+  בהגדרות ← פענוח חכם. כשהתכונה פעילה, בכל רישום נשלחים ל‑Anthropic:
+</p>
+<ul>
+  <li>הטקסט שכתבת בשדה "ספר מה אכלת"</li>
+  <li>רשימת שמות המאכלים במאגר, כולל מאכלים שהוספת בעצמך</li>
+  <li>המילון האישי: ביטויים שלימדת את האפליקציה ולאיזה מאכל הם מתכוונים</li>
+  <li>רק כשההודעה היא שאלה על היום (למשל "כמה חלבון נשאר לי?"): גם היעדים התזונתיים שלך,
+      כמה אכלת בכל ארוחה באותו יום, ושמות המאכלים שרשמת באותו יום</li>
+  <li>רק בצ׳אט "שאל": ההודעה שכתבת וההודעות הקודמות בשיחה של אותו יום (עד 20 אחרונות), יחד עם
+      היעדים, כמה אכלת בכל ארוחה, המאכלים שרשמת באותו יום וכמות כל אחד, שמות הארוחות שלך ושעותיהן, וסך הקלוריות של כל יום קודם בשבוע
+      הנוכחי (לתקציב השבועי). השיחה עצמה נשמרת רק במכשיר</li>
+  <li>רק כשאתה מצלם או בוחר תמונה של תווית ערכים תזונתיים: התמונה עצמה, כדי לקרוא ממנה את הערכים.
+      האפליקציה לא שומרת את התמונה</li>
+  <li>רק כשאתה שולח תמונה בצ׳אט "שאל" (צלחת, תפריט, מוצר): התמונה, בגודל מוקטן, עם ההודעה שלה. עותק שלה נשמר
+      במכשיר בלבד כדי שתופיע בשיחה, ונמחק כשמנקים את השיחה</li>
+</ul>
+<p>
+  האפליקציה לעולם לא שולחת מעצמה: משקל ומדידות, ימים קודמים (מלבד סך הקלוריות של כל יום בשבוע הנוכחי, בצ׳אט "שאל"), אימונים או נתוני Apple Health. מה שתכתוב בהודעה בעצמך (למשל משקל וגובה בבקשה לחשב יעדים) נשלח כחלק מהטקסט. הבקשות
+  עוברות דרך שרת של LevelUp (Cloudflare) שמעביר אותן ל‑Anthropic ולא שומר אותן. יחד איתן
+  נשלח מזהה אקראי של המכשיר שקובעת Apple, רק כדי להגביל את מספר הבקשות ממכשיר אחד; הוא
+  לא מקושר לזהות שלך. הבקשות מעובדות לפי
+  <a href="https://www.anthropic.com/legal/privacy">מדיניות הפרטיות של Anthropic</a>.
+  כיבוי התכונה בהגדרות מפסיק כל שליחה.
+</p>
+
+<h2>סריקת ברקוד</h2>
+<p>
+  כשאתה סורק ברקוד של מוצר, מספר הברקוד בלבד נשלח ל‑<a href="https://world.openfoodfacts.org">Open Food Facts</a>,
+  מאגר מוצרים פתוח וללא מטרות רווח, כדי למצוא את הערכים התזונתיים של המוצר. לא נשלח שום מידע אחר
+  עליך או על מה שאכלת. ברקוד שכבר רשמת בעבר מזוהה במכשיר ולא נשלח שוב. הסריקה עצמה נעשית
+  במכשיר, והאפליקציה לא שומרת תמונות. זה עובד גם כשהפענוח החכם כבוי.
+</p>
+
+<h2>הכתבה קולית</h2>
+<p>
+  אם תלחץ על כפתור המיקרופון, הדיבור שלך הופך לטקסט באמצעות זיהוי הדיבור של Apple. כשהמכשיר
+  תומך בזיהוי בעברית במכשיר עצמו, ההקלטה לא יוצאת ממנו; אחרת היא נשלחת לזיהוי אצל Apple, לפי
+  מדיניות הפרטיות של Apple. האפליקציה לא שומרת את ההקלטה. הגישה למיקרופון ולזיהוי דיבור מתבקשת
+  רק בפעם הראשונה שתשתמש בהכתבה.
 </p>
 
 <h2>נתוני בריאות (Apple Health)</h2>
@@ -58,14 +107,15 @@
 <ul>
   <li>אין איסוף נתונים ואין אנליטיקס</li>
   <li>אין מעקב אחר המשתמש ואין פרסומות</li>
-  <li>אין ספריות או שירותים של צד שלישי</li>
-  <li>אין גישה למצלמה, למיקום, לאנשי הקשר או לגלריה</li>
+  <li>אין ספריות של צד שלישי, ואין שירות צד שלישי מלבד Claude כשאישרת אותו ו‑Open Food Facts כשאתה סורק ברקוד</li>
+  <li>אין גישה למיקום או לאנשי הקשר. מצלמה, גלריה ומיקרופון רק כשאתה בוחר לצלם תווית, לסרוק ברקוד, לשלוח תמונה בצ׳אט או להכתיב,
+      ורק לאותה פעולה</li>
 </ul>
 
 <h2>מחיקת נתונים</h2>
 <p>
   מחיקת האפליקציה מהמכשיר מוחקת את כל הנתונים שלה לצמיתות. אין עותק במקום אחר,
-  ולכן גם אין מה לבקש למחוק ממני.
+  ולכן גם אין מה לבקש למחוק ממני. טקסט שנשלח ל‑Claude נשמר אצל Anthropic לפי המדיניות שלה.
 </p>
 
 <h2>ילדים</h2>
@@ -87,19 +137,68 @@
 
 <section class="en">
   <h1>Privacy Policy — LevelUp</h1>
-  <p class="updated">Last updated: 7 September 2026</p>
+  <p class="updated">Last updated: 28 November 2026</p>
 
   <p>
-    LevelUp is a nutrition and workout tracking app. <strong>It collects no personal data,
-    transmits nothing, and shares nothing.</strong> Everything you enter stays on your device.
+    LevelUp is a nutrition and workout tracking app. <strong>By default it collects no personal
+    data, transmits nothing, and shares nothing</strong>; everything you enter stays on your
+    device. The one exception is smart parsing (Anthropic's Claude), which runs only if you agree. The app asks you once.
   </p>
 
   <h2>Data stored on device</h2>
   <p>
     Daily nutrition targets and their per-meal split, logged and planned foods, workouts
-    (exercises, weights, reps, effort), body measurements (weight and circumferences), and
-    water intake. All of it is stored locally via SwiftData. There is no account, no sign-up,
-    and no server the app connects to.
+    (exercises, weights, reps, effort), body measurements (weight and circumferences), water
+    intake, and what you told the app at setup to work out your targets (goal, sex, birth date,
+    height, goal weight and activity level). All of it is stored locally on the device. There is
+    no account and no sign-up. If you turn on notifications, the app schedules them on the device:
+    one reminder a few hours after your last log, a weekly summary on Sunday morning, and an alert when a rest in a workout ends. Nothing is
+    sent anywhere for them.
+  </p>
+
+  <h2>Smart parsing: Anthropic's Claude (optional)</h2>
+  <p>
+    The app asks once, at the end of onboarding or after an update, whether to parse the journal
+    (free-text meal logging) with Anthropic's Claude. Nothing is sent without your agreement, and
+    you can change your choice at any time in Settings. When it is on, each log
+    sends Anthropic the text you typed, the names of the foods in the catalog (including foods
+    you added), and your personal phrase dictionary. When the message is a question about the
+    day (e.g. "how much protein is left?"), it also sends your nutrition targets, how much you
+    ate per meal that day, and the names of the foods you logged that day. In the "Ask" chat,
+    it sends your message and the earlier messages of that day's conversation (up to the last 20),
+    together with the same targets and day totals, each food logged that day with its amount,
+    your meals' names and start times, and the calories of each earlier day of the
+    current week (for the weekly budget); the conversation itself is kept only on the device. When you photograph or
+    pick a nutrition label, the image is sent so its values can be read; the app does not keep
+    the image. When you send a photo in the "Ask" chat (a plate, a menu, a product), a reduced copy is sent
+    with that message; a copy is kept only on the device so it shows in the conversation, and is deleted
+    when you clear the chat. The app never sends
+    body measurements, earlier days (beyond each day's calories this week, in the "Ask" chat),
+    workouts or Apple Health data on its own; anything you type
+    into a message yourself (say, weight and height when asking it to calculate targets) is sent
+    as part of that text. Requests pass through a LevelUp server (Cloudflare) that forwards them
+    to Anthropic and does not store them, together with a random device id set by Apple, used
+    only to limit how many requests one device can send; it is not linked to your identity.
+    Requests are handled under <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy
+    policy</a>. Turning the feature off stops all sending.
+  </p>
+
+  <h2>Barcode scanning</h2>
+  <p>
+    When you scan a product's barcode, only the barcode number is sent to
+    <a href="https://world.openfoodfacts.org">Open Food Facts</a>, an open, non-profit product
+    database, to look up the product's nutrition values. Nothing else about you or what you ate is
+    sent. A barcode you logged before is recognized on the device and not sent again. The scan
+    itself happens on the device, and the app does not keep images. This works with smart parsing
+    off as well.
+  </p>
+
+  <h2>Voice dictation</h2>
+  <p>
+    If you tap the microphone, your speech is turned into text with Apple's speech recognition.
+    When the device supports Hebrew recognition on-device, the audio never leaves it; otherwise
+    it is sent to Apple for recognition under Apple's privacy policy. The app does not keep the
+    recording. Microphone and speech recognition access are requested the first time you dictate.
   </p>
 
   <h2>Health data</h2>
@@ -113,8 +212,11 @@
 
   <h2>What the app does not do</h2>
   <p>
-    No analytics, no tracking, no advertising, no third-party SDKs or services, and no access
-    to camera, location, contacts, or photos.
+    No analytics, no tracking, no advertising, no third-party SDKs, no third-party services
+    other than Claude when you agree to it and Open Food Facts when you scan a barcode, and no access
+    to location or contacts. The camera, photo library and microphone are used only when you choose
+    to photograph a label, scan a barcode, send a photo in the chat or dictate, and only
+    for that.
   </p>
 
   <h2>Deleting your data</h2>
